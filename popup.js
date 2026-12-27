@@ -4,35 +4,39 @@
   const status = document.getElementById("status");
   const validThemes = new Set(["auto", "dark", "light"]);
 
-  function showStatus(message) {
+  function showStatus(message) { // shows short feedback message at the bottom of the popup
     status.textContent = message;
   }
 
-  function sendThemeToActiveTab(theme) {
-    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      if (chrome.runtime.lastError) {
-        showStatus(`Theme saved, but tab lookup failed: ${chrome.runtime.lastError.message}`);
-        return;
-      }
+  async function sendThemeToActiveTab(theme) {
+    //Find the tab the user is currently looking at
+    let tabs;
+    try {
+      tabs = await chrome.tabs.query({ active: true, currentWindow: true }); // returns array of tab objects
+    } catch (error) {
+      showStatus("Theme saved, but tab lookup failed: " + error.message);
+      return;
+    }
 
-      const activeTab = tabs[0];
-      if (!activeTab?.id) {
-        showStatus("Theme saved. Open Gemini to apply it.");
-        return;
-      }
+    // Making sure we actually found a tab with an ID
+    const activeTab = tabs[0];
+    if (!activeTab || !activeTab.id) {
+      showStatus("Theme saved. Open Gemini to apply it.");
+      return;
+    }
 
-      chrome.tabs.sendMessage(
-        activeTab.id,
-        { type: "gcn-theme-changed", theme },
-        () => {
-          if (chrome.runtime.lastError) {
-            showStatus("Theme saved. Reload Gemini to apply it.");
-            return;
-          }
-          showStatus("Theme updated.");
-        },
-      );
-    });
+    // 3. Send the new theme to content.js on that tab
+    const message = {
+      type: "gcn-theme-changed",
+      theme: theme,
+    };
+
+    try {
+      await chrome.tabs.sendMessage(activeTab.id, message);
+      showStatus("Theme updated.");
+    } catch (error) {
+      showStatus("Theme saved. Reload Gemini to apply it.");
+    }
   }
 
   chrome.storage.local.get({ theme: "auto" }, (settings) => {
