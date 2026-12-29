@@ -1,8 +1,12 @@
 # Gemini Chat Navigator
 
+[![Install on Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/nkkilbnoeanihkghnpngfligfpnangad)
+
 A Chrome Manifest V3 extension that adds a resizable navigation sidebar to
 Gemini chats. It helps navigate long conversations and organize chat history
 with locally stored tags.
+
+👉 **[Install Gemini Chat Navigator from the Chrome Web Store](https://chromewebstore.google.com/detail/nkkilbnoeanihkghnpngfligfpnangad)**
 
 ![Gemini Chat Navigator logo](assets/logo.png)
 
@@ -31,6 +35,10 @@ with locally stored tags.
 - Cleans up prompt and chat titles for the sidebar, with CSS ellipsis when a
   title does not fit.
 - Stores tags, theme preferences, and sidebar width in `chrome.storage.local`.
+
+## Install
+
+Install directly from the **[Chrome Web Store](https://chromewebstore.google.com/detail/nkkilbnoeanihkghnpngfligfpnangad)**, then open or refresh `https://gemini.google.com/`.
 
 ## Install for development
 
